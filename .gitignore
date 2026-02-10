@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# datasets and training artefacts (results/ is versioned, runs/ is not)
+data/
+runs/
+*.pt
+artifacts/
+*.onnx
+*.safetensors
