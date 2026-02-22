@@ -1,0 +1,7 @@
+# DistilBERT base, uncased (66M params).
+name: distilbert
+model_name: distilbert-base-uncased
+lr: 5.0e-5
+batch_size: 32
+epochs: 10
+patience: 4

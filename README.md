@@ -2,11 +2,12 @@
 
 Intent classification for banking customer-support queries (Banking77, 77 intents).
 
-> Work in progress — data pipeline and a TF-IDF baseline so far.
+> Work in progress — data pipeline, TF-IDF baseline and transformer fine-tuning.
 
 ```bash
-pip install -e ".[dev]"
-python -m intentlite.baseline     # downloads Banking77 into ./data, writes results/baseline.json
+pip install -e ".[train,dev]"
+python -m intentlite.baseline                          # downloads Banking77, writes results/baseline.json
+python -m intentlite.train --config configs/minilm.yaml  # fine-tune + temperature calibration
 pytest
 ```
 

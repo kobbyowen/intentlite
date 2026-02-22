@@ -1,0 +1,7 @@
+# 6-layer, 384-d MiniLM sentence encoder (22.7M params).
+name: minilm
+model_name: sentence-transformers/all-MiniLM-L6-v2
+lr: 1.0e-4
+batch_size: 32
+epochs: 15
+patience: 3
