@@ -21,6 +21,10 @@ train = [
     "torch>=2.2",
     "transformers>=4.40",
     "pyyaml>=6.0",
+    "onnx>=1.16",
+    "onnxscript>=0.1",
+    "onnxruntime>=1.18",
+    "tokenizers>=0.19",
 ]
 dev = ["pytest>=8", "ruff>=0.5"]
 
