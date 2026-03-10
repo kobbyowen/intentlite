@@ -1,0 +1,17 @@
+{
+  "model": "minilm (onnx-int8)",
+  "temperature": 0.847928447684442,
+  "ece_test_raw": 0.05826440689141875,
+  "ece_test_calibrated": 0.017789006557364005,
+  "target_automated_accuracy": 0.97,
+  "chosen_threshold": 0.9071,
+  "valid": {
+    "coverage": 0.8943170488534397,
+    "automated_accuracy": 0.9710144927536232
+  },
+  "test": {
+    "coverage": 0.9051948051948052,
+    "automated_accuracy": 0.9637733142037302,
+    "overall_accuracy": 0.9256493506493506
+  }
+}

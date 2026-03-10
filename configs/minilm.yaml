@@ -1,7 +1,10 @@
 # 6-layer, 384-d MiniLM sentence encoder (22.7M params).
+# v2: the first run early-stopped at epoch 8 while the LR was still high (91.9% test);
+# longer schedule, more patience and label smoothing to regularise the tiny val set noise.
 name: minilm
 model_name: sentence-transformers/all-MiniLM-L6-v2
 lr: 1.0e-4
 batch_size: 32
-epochs: 15
-patience: 3
+epochs: 20
+patience: 5
+label_smoothing: 0.1

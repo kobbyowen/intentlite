@@ -1,0 +1,88 @@
+{
+  "env": {
+    "machine": "arm64",
+    "processor": "arm",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "rows": [
+    {
+      "model": "tfidf-logreg",
+      "variant": "sklearn",
+      "accuracy": 0.9117,
+      "macro_f1": 0.9118,
+      "p50_ms": 0.46,
+      "p95_ms": 1.02,
+      "p99_ms": 1.66,
+      "throughput_qps_b32": 12592.2,
+      "size_mb": null
+    },
+    {
+      "model": "minilm",
+      "variant": "pytorch-fp32",
+      "accuracy": 0.9266,
+      "macro_f1": 0.9268,
+      "p50_ms": 2.24,
+      "p95_ms": 2.95,
+      "p99_ms": 3.72,
+      "throughput_qps_b32": 1063.4,
+      "size_mb": 86.8
+    },
+    {
+      "model": "minilm",
+      "variant": "onnx-fp32",
+      "accuracy": 0.9266,
+      "macro_f1": 0.9268,
+      "p50_ms": 1.42,
+      "p95_ms": 2.38,
+      "p99_ms": 3.7,
+      "throughput_qps_b32": 814.2,
+      "size_mb": 86.8
+    },
+    {
+      "model": "minilm",
+      "variant": "onnx-int8",
+      "accuracy": 0.9256,
+      "macro_f1": 0.9258,
+      "p50_ms": 0.95,
+      "p95_ms": 1.83,
+      "p99_ms": 2.5,
+      "throughput_qps_b32": 797.8,
+      "size_mb": 22.0
+    },
+    {
+      "model": "distilbert",
+      "variant": "pytorch-fp32",
+      "accuracy": 0.9299,
+      "macro_f1": 0.93,
+      "p50_ms": 8.57,
+      "p95_ms": 16.57,
+      "p99_ms": 31.7,
+      "throughput_qps_b32": 235.5,
+      "size_mb": 255.6
+    },
+    {
+      "model": "distilbert",
+      "variant": "onnx-fp32",
+      "accuracy": 0.9299,
+      "macro_f1": 0.93,
+      "p50_ms": 3.38,
+      "p95_ms": 5.65,
+      "p99_ms": 7.73,
+      "throughput_qps_b32": 289.6,
+      "size_mb": 255.7
+    },
+    {
+      "model": "distilbert",
+      "variant": "onnx-int8",
+      "accuracy": 0.9302,
+      "macro_f1": 0.9304,
+      "p50_ms": 2.06,
+      "p95_ms": 4.54,
+      "p99_ms": 6.82,
+      "throughput_qps_b32": 342.6,
+      "size_mb": 64.4
+    }
+  ]
+}
