@@ -42,6 +42,7 @@ class IntentClassifier:
     ) -> None:
         bundle_dir = Path(bundle_dir)
         meta = json.loads((bundle_dir / "inference.json").read_text())
+        self.name: str = meta.get("name", bundle_dir.parent.name)
         self.labels: list[str] = meta["labels"]
         self.temperature: float = meta["temperature"]
         self.max_length: int = meta["max_length"]

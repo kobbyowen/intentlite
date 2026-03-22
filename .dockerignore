@@ -1,0 +1,10 @@
+.git
+.venv
+venv
+data
+results
+tests
+**/__pycache__
+artifacts/*/model
+artifacts/**/model.onnx
+artifacts/**/*.npy

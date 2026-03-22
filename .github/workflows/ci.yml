@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install (CPU-only torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[train,serve,dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test (includes offline ONNX export/quantization round-trip)
+        run: pytest -q
+
+  serving-image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the serving image builds without torch/transformers
+        run: |
+          mkdir -p artifacts/minilm/onnx
+          docker build --target runtime-deps -t intentlite-deps .
+          docker run --rm intentlite-deps python -c "import intentlite.serve, importlib.util as u; assert u.find_spec('torch') is None"

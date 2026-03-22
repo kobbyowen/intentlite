@@ -1,5 +1,10 @@
 # intentlite
 
+[![ci](https://github.com/kobbyowen/intentlite/actions/workflows/ci.yml/badge.svg)](https://github.com/kobbyowen/intentlite/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![onnxruntime](https://img.shields.io/badge/ONNX%20Runtime-INT8-005CED)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 **Intent classification for customer-support traffic, taken all the way from fine-tuning to a calibrated, quantized ONNX service.**
 
 A bank's support bot has to map *"my card still hasn't shown up"* to one of 77 intents in a
@@ -93,6 +98,34 @@ Most remaining errors are between intents that are genuinely ambiguous even to a
 
 <br clear="right"/>
 
+## Serving
+
+`intentlite.serve` is a FastAPI app over the INT8 bundle. Low-confidence predictions come back
+with `"route": "human"` so the caller can escalate instead of guessing. The Docker image contains
+only `onnxruntime`, `tokenizers`, `numpy` and FastAPI. CI asserts that torch is **not** installed in it.
+
+```bash
+make export MODEL=minilm && make analysis   # bundle + calibrated threshold
+make docker && docker run -p 8000:8000 intentlite
+```
+
+```bash
+$ curl -s localhost:8000/predict -H 'content-type: application/json' -d '{
+    "texts": ["I still have not received my new card",
+              "can I pay with apple pay?",
+              "the weather is nice today"],
+    "top_k": 2}'
+```
+
+| Query | Intent | Confidence | Route |
+|---|---|---|---|
+| I still have not received my new card | `card_arrival` | 0.974 | bot |
+| can I pay with apple pay? | `apple_pay_or_google_pay` | 0.973 | bot |
+| the weather is nice today *(out of domain)* | `topping_up_by_card` | 0.603 | **human** |
+
+Endpoints: `POST /predict` (1–64 texts per request), `GET /intents`, `GET /health`. Every response
+carries an `X-Process-Time-Ms` header.
+
 ## Engineering details
 
 - **Data**: official Banking77 train/test; a seeded, *stratified* 10% validation split is carved out of
@@ -113,7 +146,7 @@ Most remaining errors are between intents that are genuinely ambiguous even to a
 ## Quick start
 
 ```bash
-pip install -e ".[train,dev]"
+pip install -e ".[train,serve,dev]"     # or: make install
 
 python -m intentlite.baseline                             # TF-IDF baseline
 python -m intentlite.train --config configs/minilm.yaml    # fine-tune + calibrate (~6 min on M-series GPU)
@@ -135,9 +168,11 @@ src/intentlite/
   export.py         ONNX export, INT8 quantization, parity checks
   inference.py      torch-free ONNX Runtime classifier
   benchmark.py      latency / throughput / size / accuracy harness
+  serve.py          FastAPI service with human-handoff routing
 scripts/            threshold & error analysis, plots
 configs/            one YAML per backbone
 results/            committed metrics, benchmark tables and figures
+Dockerfile          two-stage, torch-free serving image
 ```
 
 ## References
